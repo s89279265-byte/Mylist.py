@@ -1,0 +1,37 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My List</title>
+</head>
+<body>
+    <h1>قائمة العناصر</h1>
+    {% if items %}
+        <ul>
+            {% for item, count in items.items() %}
+                <li>
+                    {{ item }} (x{{ count }})
+                    <form action="/remove" method="post" style="display:inline;">
+                        <input type="hidden" name="item" value="{{ item }}">
+                        <button type="submit">حذف</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>القائمة فارغة</p>
+    {% endif %}
+
+    <h2>إضافة عنصر جديد</h2>
+    <form action="/add" method="post">
+        <input type="text" name="item" placeholder="أضف عنصر جديد">
+        <button type="submit">إضافة</button>
+    </form>
+</body>
+</html>
+
+
+
+
